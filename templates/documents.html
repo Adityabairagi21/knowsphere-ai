@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% load static %}
+{% block title %}Documents{% endblock %}
+{% block content %}
+<div class="page-head"><h1>Documents</h1><button class="btn btn-quiet" id="reindex-all" hidden><svg class="icon"><use href="{% static 'icons.svg' %}#arrow-repeat"/></svg>Re-index all</button></div>
+<label class="drop mb-3" id="drop"><svg class="icon"><use href="{% static 'icons.svg' %}#cloud-arrow-up"/></svg>
+  <span class="fw-semibold">Drop files here, or choose files</span><span class="muted small">PDF, DOCX or TXT, up to {{ max_mb }} MB each</span>
+  <input class="visually-hidden" type="file" id="files" accept=".pdf,.docx,.txt" multiple data-max="{{ max_mb }}"></label>
+<div id="problems" role="alert"></div>
+<div class="notice warn" id="outdated" hidden><svg class="icon"><use href="{% static 'icons.svg' %}#exclamation-triangle"/></svg><div>The chunk settings have changed. Re-index the marked documents to use the new settings.</div></div>
+<section class="panel" aria-label="Your documents"><ul class="rows" id="documents"><li class="muted">Loading...</li></ul></section>
+{% endblock %}
+{% block scripts %}<script src="{% static 'documents.js' %}"></script>{% endblock %}

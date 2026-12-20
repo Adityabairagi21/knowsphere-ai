@@ -1,0 +1,24 @@
+{% extends "base.html" %}{% load static humanize_time %}
+{% block title %}Evaluation{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Evaluation</h1><p>Measured on sample documents with known answers, not on your own documents.</p></div></div>
+{% if not result %}<div class="panel empty"><h2>No evaluation has been run</h2><p>Run this command in the project folder: <code>python -m evaluation.run</code></p></div>
+{% else %}{% with s=result.summary %}
+<p class="muted">{{ s.questions }} test questions, {{ result.index.documents }} documents, {{ result.index.chunks }} chunks. Model: {{ result.settings.llm_model }}. Run on {{ result.created|slice:":10" }}.</p>
+<section class="panel mb-4"><div class="panel-head"><h2>Answers</h2></div><dl class="stats mb-0">
+  <div><dt>Correct</dt><dd>{{ s.answer_correctness|percent }}</dd></div><div><dt>Faithful to the source</dt><dd>{{ s.faithfulness|percent }}</dd></div>
+  <div><dt>Correct citations</dt><dd>{{ s.citation_correctness|percent }}</dd></div><div><dt>Right to answer or refuse</dt><dd>{{ s.abstention_accuracy|percent }}</dd></div></dl></section>
+<section class="panel mb-4"><div class="panel-head"><h2>Retrieval and speed</h2></div><dl class="stats mb-0">
+  <div><dt>Precision@{{ result.settings.top_k }}</dt><dd>{{ s.precision_at_k|floatformat:2 }}</dd></div><div><dt>Recall@{{ result.settings.top_k }}</dt><dd>{{ s.recall_at_k|floatformat:2 }}</dd></div>
+  <div><dt>MRR</dt><dd>{{ s.mrr|floatformat:2 }}</dd></div><div><dt>Average total time</dt><dd>{{ s.total_seconds|floatformat:1 }} s<small>search {{ s.retrieval_seconds|floatformat:2 }} s, model {{ s.generation_seconds|floatformat:1 }} s</small></dd></div></dl></section>
+<div class="grid-2 mb-4">
+  <section class="panel"><div class="panel-head"><h2>Correct answers by question type</h2></div><div class="panel-body"><div class="chart"><canvas id="types" role="img" aria-label="Bar chart: {% for kind, t in s.by_type.items %}{{ kind }} {{ t.correct }} of {{ t.questions }}. {% endfor %}"></canvas></div></div></section>
+  {% if comparison %}<section class="panel"><div class="panel-head"><h2>Search settings compared</h2></div><div class="table-responsive"><table class="table"><thead><tr><th>Settings</th><th class="text-end">P</th><th class="text-end">R</th><th class="text-end">MRR</th></tr></thead><tbody>
+    {% for row in comparison.variants %}<tr><td>{{ row.name }}</td><td class="text-end num">{{ row.precision_at_k|floatformat:2 }}</td><td class="text-end num">{{ row.recall_at_k|floatformat:2 }}</td><td class="text-end num">{{ row.mrr|floatformat:2 }}</td></tr>{% endfor %}</tbody></table></div></section>{% endif %}
+</div>
+<section class="panel"><div class="panel-head"><h2>All test questions</h2></div>{% for row in result.rows %}
+  <details class="hit"><summary class="hit-head"><span class="tag {% if row.correct %}good{% else %}bad{% endif %}">{% if row.correct %}Correct{% else %}Wrong{% endif %}</span><span class="flex-grow-1">{{ row.question }}</span><span class="muted small">{{ row.type }}</span></summary>
+    <div class="excerpt">{{ row.answer }}</div>{% if row.citations %}<p class="muted small mt-2 mb-0">Cited: {{ row.citations|join:"; " }}</p>{% endif %}</details>{% endfor %}</section>
+{{ s.by_type|json_script:"types-data" }}{% endwith %}{% endif %}
+{% endblock %}
+{% block scripts %}<script src="{% static 'vendor/chart.umd.js' %}"></script><script src="{% static 'analytics.js' %}"></script>{% endblock %}

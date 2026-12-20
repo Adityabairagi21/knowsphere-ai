@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% load static %}
+{% block layout %}
+<main class="auth" id="content">
+  <section class="auth-form"><div>
+    <span class="brand"><img src="{% static 'favicon.svg' %}" alt="">KnowSphere AI</span>
+    {% block form %}{% endblock %}
+  </div></section>
+  <aside class="auth-side" aria-label="Example of an answer"><div>
+    <h2 class="fs-4">Ask your documents. Check every answer.</h2>
+    <div class="sample">
+      <div class="question">How long can unused leave be carried forward?</div>
+      <div class="reply-text"><p>Up to 10 unused days can be carried forward. They must be used before 30 June. <span class="cite">1</span></p></div>
+      <div class="source"><div class="d-flex align-items-center gap-3 p-3"><span class="n">1</span><div><div>Employee_Handbook.pdf</div><div class="muted small">Page 2</div></div></div></div>
+    </div>
+    <p class="muted small mt-3 mb-0">An example. If your documents do not contain the answer, KnowSphere says so.</p>
+  </div></aside>
+</main>
+{% endblock %}

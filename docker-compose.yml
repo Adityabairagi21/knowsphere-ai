@@ -1,0 +1,17 @@
+# Optional: runs Ollama in Docker when it is not installed on the computer.
+name: knowsphere
+services:
+  ollama:
+    image: ollama/ollama:0.40.24
+    ports: ["127.0.0.1:11434:11434"]
+    volumes: ["ollama:/root/.ollama"]
+    environment:
+      OLLAMA_KEEP_ALIVE: 30m
+    # Remove this block on a computer without an NVIDIA graphics card.
+    deploy:
+      resources:
+        reservations:
+          devices: [{driver: nvidia, count: 1, capabilities: [gpu]}]
+volumes:
+  ollama:
+    name: knowsphere_ollama

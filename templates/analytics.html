@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% load static %}
+{% block title %}Analytics{% endblock %}
+{% block content %}
+<div class="page-head"><h1>Analytics</h1><nav class="segmented" aria-label="Period">{% for n in ranges %}<a href="?days={{ n }}" {% if n == days %}aria-current="true"{% endif %}>{{ n }} days</a>{% endfor %}</nav></div>
+{% if not data.total %}<div class="panel empty"><h2>No questions in the last {{ days }} days</h2><p>Ask something in the chat, and the figures appear here.</p><a class="btn btn-primary" href="{% url 'chat' %}">Ask a question</a></div>
+{% else %}
+<dl class="stats panel mb-4">
+  <div><dt>Questions</dt><dd>{{ data.total }}</dd></div>
+  <div><dt>Search found passages</dt><dd>{% if data.valid %}{{ data.retrieval_success }}%{% else %}n/a{% endif %}<small>{{ data.found }} of {{ data.valid }}</small></dd></div>
+  <div><dt>Answered from documents</dt><dd>{% if data.valid %}{{ data.answerable }}%{% else %}n/a{% endif %}</dd></div>
+  <div><dt>Average response</dt><dd>{% if data.valid %}{{ data.average_seconds }} s<small>search {{ data.split.retrieval }} s, model {{ data.split.generation }} s</small>{% else %}n/a{% endif %}</dd></div>
+</dl>
+<div class="grid-2">
+  <section class="panel"><div class="panel-head"><h2>Questions per day</h2></div><div class="panel-body"><div class="chart"><canvas id="questions" role="img" aria-label="Bar chart of questions per day"></canvas></div></div></section>
+  <section class="panel"><div class="panel-head"><h2>Response time per day, seconds</h2></div><div class="panel-body"><div class="chart"><canvas id="seconds" role="img" aria-label="Line chart of the average response time per day"></canvas></div></div></section>
+  <section class="panel"><div class="panel-head"><h2>Results</h2></div><div class="panel-body"><div class="chart"><canvas id="statuses" role="img" aria-label="Bar chart: {% for s in data.statuses %}{{ s.name }} {{ s.count }}. {% endfor %}"></canvas></div></div></section>
+  <section class="panel"><div class="panel-head"><h2>Answers that used each document</h2></div><div class="panel-body">{% if data.usage %}<div class="chart"><canvas id="usage" role="img" aria-label="Bar chart: {% for d in data.usage %}{{ d.filename }} {{ d.answers }}. {% endfor %}"></canvas></div>{% else %}<p class="muted mb-0">No answer has used a document in this period.</p>{% endif %}</div></section>
+</div>
+{{ data|json_script:"analytics-data" }}{% endif %}
+{% endblock %}
+{% block scripts %}<script src="{% static 'vendor/chart.umd.js' %}"></script><script src="{% static 'analytics.js' %}"></script>{% endblock %}

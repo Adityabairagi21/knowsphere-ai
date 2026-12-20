@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% load static %}
+{% block title %}Settings{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Settings</h1><p>These settings apply only to your account.</p></div></div>
+{% if models is None %}<div class="notice warn"><svg class="icon"><use href="{% static 'icons.svg' %}#exclamation-triangle"/></svg><div>Ollama is not running, so the installed models cannot be listed.</div></div>{% endif %}
+{% if outdated %}<div class="notice warn"><svg class="icon"><use href="{% static 'icons.svg' %}#exclamation-triangle"/></svg><div>{{ outdated }} document{{ outdated|pluralize }} still use{{ outdated|pluralize:"s," }} the old chunk settings. <a href="{% url 'documents' %}">Re-index on the Documents page</a></div></div>{% endif %}
+<form method="post" class="settings-form">{% csrf_token %}
+  <section class="panel mb-4"><div class="panel-head"><h2>Language model</h2></div>{% include "_setting.html" with field=form.llm_model %}{% include "_setting.html" with field=form.temperature %}{% include "_setting.html" with field=form.verify_answers %}</section>
+  <section class="panel mb-4"><div class="panel-head"><h2>Search</h2></div>{% include "_setting.html" with field=form.top_k %}{% include "_setting.html" with field=form.threshold %}{% include "_setting.html" with field=form.hybrid %}{% include "_setting.html" with field=form.query_rewrite %}{% include "_setting.html" with field=form.query_expansion %}{% include "_setting.html" with field=form.mmr %}{% include "_setting.html" with field=form.compression %}</section>
+  <section class="panel mb-4"><div class="panel-head"><h2>Chunks</h2><span class="muted small">Used the next time a document is indexed</span></div>{% include "_setting.html" with field=form.chunk_strategy %}{% include "_setting.html" with field=form.chunk_size %}{% include "_setting.html" with field=form.chunk_overlap %}</section>
+  <section class="panel mb-4"><div class="panel-head"><h2>Embedding model</h2></div><div class="panel-body"><div class="text-break">{{ config.embedding_model }}</div><div class="form-text">Runs on this computer ({{ config.embedding_device }}). It is set in the .env file, because a change needs every document to be indexed again.</div></div></section>
+  <div class="d-flex gap-2"><button class="btn btn-primary">Save settings</button>{% if changed %}<button class="btn btn-quiet" name="reset" value="1" formnovalidate>Restore defaults</button>{% endif %}</div>
+</form>
+{% endblock %}

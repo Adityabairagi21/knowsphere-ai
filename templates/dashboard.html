@@ -1,0 +1,23 @@
+{% extends "base.html" %}{% load static humanize_time %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="page-head"><h1>Hello, {{ user.username }}</h1>
+  <div class="d-flex gap-2"><a class="btn btn-quiet" href="{% url 'documents' %}">Add documents</a><a class="btn btn-primary" href="{% url 'chat' %}">Ask a question</a></div></div>
+<dl class="stats panel mb-4">
+  <div><dt>Documents ready</dt><dd>{{ totals.documents }}</dd></div>
+  <div><dt>Indexed chunks</dt><dd>{{ totals.chunks }}</dd></div>
+  <div><dt>Questions asked</dt><dd>{{ totals.questions }}</dd></div>
+</dl>
+<div class="grid-2">
+  <section class="panel"><div class="panel-head"><h2>Recent activity</h2></div>
+    {% if activity %}<ul class="rows">{% for item in activity %}
+      <li><svg class="icon muted"><use href="{% static 'icons.svg' %}#{% if item.kind == 'document' %}file-earmark-text{% else %}chat-left-text{% endif %}"/></svg>
+        <div class="grow"><div class="cut">{% if item.log %}<a class="text-reset" href="{% url 'inspector' %}?log={{ item.log }}">{{ item.text }}</a>{% else %}{{ item.text }}{% endif %}</div>
+        <div class="muted small">{{ item.detail }}, {{ item.when|ago }}</div></div></li>{% endfor %}</ul>
+    {% else %}<div class="empty"><h2>Nothing here yet</h2><p>Upload a PDF, Word or text file. Then ask a question about it.</p><a class="btn btn-primary" href="{% url 'documents' %}">Upload a document</a></div>{% endif %}
+  </section>
+  <section class="panel align-self-start"><div class="panel-head"><h2>System status</h2></div>
+    <ul class="rows" id="status" aria-live="polite"><li class="muted">Checking...</li></ul></section>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{% static 'dashboard.js' %}"></script>{% endblock %}

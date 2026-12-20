@@ -1,0 +1,37 @@
+{% extends "base.html" %}{% load static %}
+{% block title %}{% if conversation %}{{ conversation.title }}{% else %}New chat{% endif %}{% endblock %}
+{% block main %}
+<div class="chat">
+  <aside class="history" id="history" aria-label="Conversations">
+    <a class="btn btn-quiet" href="{% url 'chat' %}"><svg class="icon"><use href="{% static 'icons.svg' %}#plus-lg"/></svg>New chat</a>
+    <ol id="conversations">{% for item in conversations %}
+      <li data-id="{{ item.pk }}"><a class="cut" href="{% url 'conversation' item.pk %}" {% if item.pk == conversation.pk %}aria-current="page"{% endif %}>{{ item.title }}</a>
+        <button class="icon-btn danger" data-delete="{{ item.pk }}" aria-label="Delete the conversation {{ item.title }}"><svg class="icon"><use href="{% static 'icons.svg' %}#trash3"/></svg></button></li>{% endfor %}</ol>
+    <p class="muted small px-2 mt-2" id="no-conversations" {% if conversations %}hidden{% endif %}>Your conversations appear here.</p>
+  </aside>
+  <section class="talk" aria-label="Conversation">
+    <div class="talk-scroll" id="scroll"><div class="talk-inner" id="messages">
+      {% if not conversation %}<div class="starter" id="starter"><h1>{% if documents %}What do you want to know?{% else %}Upload a document first{% endif %}</h1>
+        {% if documents %}<p>Answers come only from your {{ documents|length }} document{{ documents|length|pluralize }}, with the page they were found on.</p>
+        {% else %}<p>KnowSphere answers only from your own documents, so it needs at least one.</p><div><a class="btn btn-primary" href="{% url 'documents' %}">Upload a document</a></div>{% endif %}</div>{% endif %}
+    </div></div>
+    <div class="composer"><form id="ask">
+      <label class="visually-hidden" for="question">Your question</label>
+      <textarea id="question" rows="1" maxlength="{{ max_length }}" placeholder="Ask about your documents" {% if not documents %}disabled{% endif %}></textarea>
+      <div class="composer-foot">
+        <div class="d-flex gap-1 overflow-hidden">
+          <button type="button" class="icon-btn history-toggle" id="history-button" aria-label="Show conversations" aria-expanded="false" aria-controls="history"><svg class="icon"><use href="{% static 'icons.svg' %}#clock-history"/></svg></button>
+          <div class="dropup overflow-hidden">
+            <button type="button" class="btn scope" id="scope-button" data-bs-toggle="dropdown" data-bs-auto-close="outside" data-bs-popper-config='{"strategy":"fixed"}' aria-expanded="false" {% if not documents %}disabled{% endif %}><svg class="icon"><use href="{% static 'icons.svg' %}#folder2"/></svg><span class="cut" id="scope-text">All documents</span></button>
+            <div class="dropdown-menu p-3" id="scope" style="max-height:50vh;overflow:auto;min-width:280px;max-width:90vw"><div class="muted small mb-2">Search only in</div>
+              {% for document in documents %}<div class="form-check"><input class="form-check-input" type="checkbox" value="{{ document.pk }}" id="d{{ document.pk }}" data-name="{{ document.filename }}"><label class="form-check-label text-break" for="d{{ document.pk }}">{{ document.filename }}</label></div>{% endfor %}</div>
+          </div>
+        </div>
+        <button class="btn btn-primary send" id="send" aria-label="Send" {% if not documents %}disabled{% endif %}><svg class="icon"><use href="{% static 'icons.svg' %}#arrow-up"/></svg></button>
+      </div>
+    </form></div>
+  </section>
+</div>
+{{ data|json_script:"chat-data" }}
+{% endblock %}
+{% block scripts %}<script src="{% static 'chat.js' %}"></script>{% endblock %}

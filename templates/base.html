@@ -1,0 +1,54 @@
+{% load static %}<!doctype html>
+<html lang="en" data-bs-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0d12">
+  <title>{% block title %}{% endblock %} | KnowSphere AI</title>
+  <link rel="icon" href="{% static 'favicon.svg' %}">
+  <link rel="stylesheet" href="{% static 'vendor/bootstrap.min.css' %}">
+  <link rel="stylesheet" href="{% static 'app.css' %}">
+</head>
+<body data-csrf="{{ csrf_token }}" data-icons="{% static 'icons.svg' %}">
+<a class="skip" href="#content">Skip to content</a>
+{% block layout %}
+<header class="topbar">
+  <button class="icon-btn" id="menu-button" aria-label="Open menu" aria-expanded="false" aria-controls="sidebar"><svg class="icon fs-4"><use href="{% static 'icons.svg' %}#list"/></svg></button>
+  <a class="brand" href="{% url 'dashboard' %}"><img src="{% static 'favicon.svg' %}" alt="">KnowSphere AI</a>
+</header>
+<aside class="sidebar" id="sidebar">
+  <a class="brand" href="{% url 'dashboard' %}"><img src="{% static 'favicon.svg' %}" alt="">KnowSphere AI</a>
+  {% with page=request.resolver_match.url_name %}
+  <nav aria-label="Main">
+    <a href="{% url 'dashboard' %}" {% if page == 'dashboard' %}aria-current="page"{% endif %}><svg class="icon"><use href="{% static 'icons.svg' %}#grid"/></svg>Dashboard</a>
+    <a href="{% url 'chat' %}" {% if page == 'chat' or page == 'conversation' %}aria-current="page"{% endif %}><svg class="icon"><use href="{% static 'icons.svg' %}#chat-left-text"/></svg>Chat</a>
+    <a href="{% url 'documents' %}" {% if page == 'documents' %}aria-current="page"{% endif %}><svg class="icon"><use href="{% static 'icons.svg' %}#folder2"/></svg>Documents</a>
+    <a href="{% url 'inspector' %}" {% if page == 'inspector' %}aria-current="page"{% endif %}><svg class="icon"><use href="{% static 'icons.svg' %}#search"/></svg>Retrieval inspector</a>
+    <a href="{% url 'analytics' %}" {% if page == 'analytics' %}aria-current="page"{% endif %}><svg class="icon"><use href="{% static 'icons.svg' %}#bar-chart"/></svg>Analytics</a>
+    <a href="{% url 'evaluation' %}" {% if page == 'evaluation' %}aria-current="page"{% endif %}><svg class="icon"><use href="{% static 'icons.svg' %}#clipboard-check"/></svg>Evaluation</a>
+    <a href="{% url 'settings' %}" {% if page == 'settings' %}aria-current="page"{% endif %}><svg class="icon"><use href="{% static 'icons.svg' %}#sliders"/></svg>Settings</a>
+  </nav>
+  {% endwith %}
+  <div class="account">
+    <p title="{{ user.email }}">{{ user.username }}</p>
+    <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="signout"><svg class="icon"><use href="{% static 'icons.svg' %}#box-arrow-right"/></svg>Sign out</button></form>
+  </div>
+</aside>
+<div class="backdrop" id="backdrop" hidden></div>
+<main class="main" id="content">{% block main %}<div class="page">
+  {% for message in messages %}<div class="notice good" role="status"><svg class="icon"><use href="{% static 'icons.svg' %}#shield-check"/></svg><div>{{ message }}</div></div>{% endfor %}
+  {% block content %}{% endblock %}
+</div>{% endblock %}</main>
+<div class="modal fade" id="confirm" tabindex="-1" aria-labelledby="confirm-title" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+    <div class="modal-header"><h2 id="confirm-title"></h2></div>
+    <div class="modal-body" id="confirm-text"></div>
+    <div class="modal-footer"><button class="btn btn-quiet" data-bs-dismiss="modal">Cancel</button><button class="btn btn-danger" id="confirm-yes"></button></div>
+  </div></div>
+</div>
+{% endblock %}
+<script src="{% static 'vendor/bootstrap.bundle.min.js' %}"></script>
+<script src="{% static 'common.js' %}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

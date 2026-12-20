@@ -1,0 +1,2 @@
+<div class="setting"><div><label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>{% if field.help_text %}<div class="form-text mt-0">{{ field.help_text }}</div>{% endif %}{% for error in field.errors %}<div class="field-error">{{ error }}</div>{% endfor %}</div>
+{% if field.widget_type == "checkbox" %}<div class="form-check form-switch">{{ field }}</div>{% else %}{{ field }}{% endif %}</div>

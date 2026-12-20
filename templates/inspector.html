@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% load static humanize_time %}
+{% block title %}Retrieval inspector{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Retrieval inspector</h1><p>See which passages the search found for a question, and why each one was used or dropped.</p></div></div>
+<form class="d-flex gap-2 mb-4" id="search"><label class="visually-hidden" for="query">Question</label>
+  <input class="form-control" id="query" maxlength="1000" placeholder="Try a search. No answer is written." required value="{{ log.question|default:'' }}">
+  <button class="btn btn-primary" id="search-button">Search</button></form>
+<div id="result" aria-live="polite"></div>
+<section class="panel mt-4"><div class="panel-head"><h2>Recent questions</h2></div>
+  {% if recent %}<ul class="rows">{% for item in recent %}<li><div class="grow"><a class="text-reset d-block cut" href="?log={{ item.pk }}" {% if item.pk == log.pk %}aria-current="true"{% endif %}>{{ item.question }}</a><div class="muted small">{{ item.retrieved_chunks }} passage{{ item.retrieved_chunks|pluralize }} used, {{ item.created_at|ago }}</div></div></li>{% endfor %}</ul>
+  {% else %}<div class="empty"><p class="mb-0">Questions that you ask in the chat appear here.</p></div>{% endif %}</section>
+{% if data %}{{ data|json_script:"log-data" }}{% endif %}
+{% endblock %}
+{% block scripts %}<script src="{% static 'inspector.js' %}"></script>{% endblock %}
