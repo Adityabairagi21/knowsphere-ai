@@ -1,0 +1,6 @@
+{
+ "model": "cross-encoder/nli-deberta-v3-xsmall",
+ "pairs": 10,
+ "true_accepted": 8,
+ "false_rejected": 9
+}

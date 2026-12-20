@@ -8,10 +8,14 @@ python -m evaluation.judge
 import json
 from pathlib import Path
 
-from rag import checks
-from rag.chunking import split_sentences
-from rag.keyword import tokenize
-from rag.pipeline import REMOVED_PART
+from dotenv import load_dotenv
+
+load_dotenv(Path(__file__).resolve().parent.parent / ".env")
+
+from rag import checks  # noqa: E402
+from rag.chunking import split_sentences  # noqa: E402
+from rag.keyword import tokenize  # noqa: E402
+from rag.pipeline import REMOVED_PART  # noqa: E402
 
 MODEL = "cross-encoder/nli-deberta-v3-xsmall"
 ENTAILMENT = 1  # position of "entailment" in the output of this model

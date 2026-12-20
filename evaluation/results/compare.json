@@ -1,0 +1,193 @@
+{
+ "created": "2026-12-20T22:27:03",
+ "settings": {
+  "llm_model": "qwen3:4b-instruct-2507-q4_K_M",
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "temperature": 0.1,
+  "chunk_strategy": "paragraph",
+  "chunk_size": 800,
+  "chunk_overlap": 120,
+  "embed_window": 128,
+  "top_k": 5,
+  "threshold": 0.25,
+  "hybrid": true,
+  "mmr": false,
+  "compression": false,
+  "query_expansion": false,
+  "verify_answers": true
+ },
+ "judge": "cross-encoder/nli-deberta-v3-xsmall",
+ "split": "dev",
+ "variants": [
+  {
+   "name": "Vector search, one vector per chunk",
+   "chunks": 28,
+   "questions": 66,
+   "precision_at_k": 0.401,
+   "recall_at_k": 0.9,
+   "mrr": 0.83,
+   "retrieval_seconds": 0.0212,
+   "nothing_found_when_unanswerable": 0.4375
+  },
+  {
+   "name": "Vector search, windows of 256 tokens",
+   "chunks": 28,
+   "questions": 66,
+   "precision_at_k": 0.441,
+   "recall_at_k": 0.96,
+   "mrr": 0.905,
+   "retrieval_seconds": 0.0211,
+   "nothing_found_when_unanswerable": 0.4375
+  },
+  {
+   "name": "Vector search, windows of 128 tokens",
+   "chunks": 28,
+   "questions": 66,
+   "precision_at_k": 0.422,
+   "recall_at_k": 0.96,
+   "mrr": 0.925,
+   "retrieval_seconds": 0.0204,
+   "nothing_found_when_unanswerable": 0.4375
+  },
+  {
+   "name": "Hybrid search (default)",
+   "chunks": 28,
+   "questions": 66,
+   "precision_at_k": 0.418,
+   "recall_at_k": 0.95,
+   "mrr": 0.9067,
+   "retrieval_seconds": 0.0554,
+   "nothing_found_when_unanswerable": 0.4375
+  },
+  {
+   "name": "Hybrid search, windows of 256 tokens",
+   "chunks": 28,
+   "questions": 66,
+   "precision_at_k": 0.437,
+   "recall_at_k": 0.95,
+   "mrr": 0.9067,
+   "retrieval_seconds": 0.1087,
+   "nothing_found_when_unanswerable": 0.4375
+  },
+  {
+   "name": "Hybrid search, windows of 64 tokens",
+   "chunks": 28,
+   "questions": 66,
+   "precision_at_k": 0.3843,
+   "recall_at_k": 0.97,
+   "mrr": 0.9267,
+   "retrieval_seconds": 0.0493,
+   "nothing_found_when_unanswerable": 0.3125
+  },
+  {
+   "name": "Hybrid search + MMR",
+   "chunks": 28,
+   "questions": 66,
+   "precision_at_k": 0.422,
+   "recall_at_k": 0.96,
+   "mrr": 0.9067,
+   "retrieval_seconds": 0.0684,
+   "nothing_found_when_unanswerable": 0.4375
+  },
+  {
+   "name": "Fixed chunks, 800 tokens",
+   "chunks": 28,
+   "questions": 66,
+   "precision_at_k": 0.4183,
+   "recall_at_k": 0.95,
+   "mrr": 0.9167,
+   "retrieval_seconds": 0.1639,
+   "nothing_found_when_unanswerable": 0.4375
+  },
+  {
+   "name": "Overlapping chunks, 800 / 120",
+   "chunks": 28,
+   "questions": 66,
+   "precision_at_k": 0.417,
+   "recall_at_k": 0.95,
+   "mrr": 0.9167,
+   "retrieval_seconds": 0.1406,
+   "nothing_found_when_unanswerable": 0.4375
+  },
+  {
+   "name": "Paragraph chunks, 400 / 60",
+   "chunks": 29,
+   "questions": 66,
+   "precision_at_k": 0.4113,
+   "recall_at_k": 0.95,
+   "mrr": 0.9167,
+   "retrieval_seconds": 0.0278,
+   "nothing_found_when_unanswerable": 0.4375
+  },
+  {
+   "name": "Paragraph chunks, 200 / 30",
+   "chunks": 35,
+   "questions": 66,
+   "precision_at_k": 0.38,
+   "recall_at_k": 0.95,
+   "mrr": 0.9267,
+   "retrieval_seconds": 0.0255,
+   "nothing_found_when_unanswerable": 0.4375
+  },
+  {
+   "name": "Top 3",
+   "chunks": 28,
+   "questions": 66,
+   "precision_at_k": 0.51,
+   "recall_at_k": 0.95,
+   "mrr": 0.9067,
+   "retrieval_seconds": 0.1215,
+   "nothing_found_when_unanswerable": 0.4375
+  },
+  {
+   "name": "Top 8",
+   "chunks": 28,
+   "questions": 66,
+   "precision_at_k": 0.3855,
+   "recall_at_k": 0.96,
+   "mrr": 0.9067,
+   "retrieval_seconds": 0.109,
+   "nothing_found_when_unanswerable": 0.4375
+  },
+  {
+   "name": "Threshold 0.20",
+   "chunks": 28,
+   "questions": 66,
+   "precision_at_k": 0.3087,
+   "recall_at_k": 0.95,
+   "mrr": 0.9067,
+   "retrieval_seconds": 0.0333,
+   "nothing_found_when_unanswerable": 0.3125
+  },
+  {
+   "name": "Threshold 0.30",
+   "chunks": 28,
+   "questions": 66,
+   "precision_at_k": 0.5067,
+   "recall_at_k": 0.93,
+   "mrr": 0.8867,
+   "retrieval_seconds": 0.0247,
+   "nothing_found_when_unanswerable": 0.5
+  },
+  {
+   "name": "Threshold 0.35",
+   "chunks": 28,
+   "questions": 66,
+   "precision_at_k": 0.623,
+   "recall_at_k": 0.92,
+   "mrr": 0.8967,
+   "retrieval_seconds": 0.0216,
+   "nothing_found_when_unanswerable": 0.5
+  },
+  {
+   "name": "Threshold 0.40",
+   "chunks": 28,
+   "questions": 66,
+   "precision_at_k": 0.698,
+   "recall_at_k": 0.89,
+   "mrr": 0.88,
+   "retrieval_seconds": 0.0184,
+   "nothing_found_when_unanswerable": 0.5625
+  }
+ ]
+}
