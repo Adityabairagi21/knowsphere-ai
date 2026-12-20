@@ -56,7 +56,12 @@ On the development questions, {dev['summary']['answer_correctness']:.0%} were co
 
 The judge was tested with {judge['pairs']} true and {judge['pairs']} false statements. It accepted {judge['true_accepted']} of the true ones and rejected {judge['false_rejected']} of the false ones.
 
-In the test it rejected {len(verdicts) - sum(verdicts)} of {len(verdicts)} sentences. Each rejected sentence was compared with its source, and all of them were supported. An example is "An account is locked after 5 failed login attempts", where the source says "An account is locked for 30 minutes after 5 failed attempts". The measured faithfulness is therefore a lower limit.
+In the test it rejected {len(verdicts) - sum(verdicts)} of {len(verdicts)} sentences. For the run of 2026-12-20, each of the 16 rejected sentences was compared with the source documents by hand:
+
+- **15 were supported.** An example is "An account is locked after 5 failed login attempts", where the source says "An account is locked for 30 minutes after 5 failed attempts". One of them, about day care, left out that the child must be younger than 6 years.
+- **1 was wrong.** The answer about home office days said that the documents give no other conditions. The handbook also says that Wednesday is an office day and that employees on probation work from the office. The automatic check still counted this answer as correct, because it contained the expected facts.
+
+The sentences that the judge accepted were not checked by hand. The measured faithfulness is probably too low, but the exact value is not known.
 
 ## Wrong answers
 
